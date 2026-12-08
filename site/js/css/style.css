@@ -1,0 +1,527 @@
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: #1f2430;
+  background: #f7f8fb;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;        
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.site-header {
+  background: #ffffff;
+  border-bottom: 1px solid #e3e6ee;
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+}
+
+.logo {
+  font-size: clamp(1rem, 2vw + 0.4rem, 1.35rem);
+  font-weight: 700;
+  text-decoration: none;
+  color: #1f2430;
+}
+
+.nav { display: none; }                       /* базовый: скрыт */
+.nav__list {
+  list-style: none;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav__link--active { font-weight: 600; }
+
+
+.burger {
+  display: block;
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  position: relative;
+}
+
+.burger__line {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  height: 2px;
+  background: #1f2430;
+  border-radius: 2px;
+}
+
+.burger__line::before,
+.burger__line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: inherit;
+  border-radius: inherit;
+}
+
+.burger__line::before { top: -8px; }
+.burger__line::after  { bottom: -8px; }
+
+/* ===== Основная сетка карточек: резиновая, сама перестраивается ===== */
+.courses {
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.course-card {
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(31, 36, 48, .08);
+}
+
+.course-card img {
+  display: block;
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.course-card__body {
+  padding: 16px 18px 20px;
+}
+
+.course-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.course-card__price {
+  margin: 0 0 10px;
+  font-weight: 700;
+  color: #5b6cff;
+}
+
+.course-card p { margin: 0 0 14px; font-size: .92rem; line-height: 1.5; }
+
+.btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #5b6cff;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--small { padding: 8px 14px; font-size: .9rem; }
+
+/* ===== Калькулятор ===== */
+.calculator {
+  margin-top: 40px;
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 12px;
+}
+
+.calculator__form { display: grid; gap: 12px; }
+.calculator__label { font-weight: 600; font-size: .9rem; }
+.calculator__form input,
+.calculator__form select {
+  width: 100%;              /* на 320px — на всю ширину, без фикс. px */
+  padding: 10px 12px;
+  border: 1px solid #d4d8e2;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.calculator__result { margin: 0; font-weight: 700; color: #5b6cff; }
+
+/* ===== Подвал ===== */
+.site-footer {
+  margin-top: 48px;
+  padding: 20px 0;
+  border-top: 1px solid #e3e6ee;
+  background: #ffffff;
+}
+
+.site-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.site-footer a { color: #5b6cff; }
+
+
+@media (min-width: 768px) {
+  .nav { display: flex; }          /* показываем меню */
+  .burger { display: none; }       /* прячем бургер */
+
+  .calculator__form { grid-template-columns: repeat(2, 1fr); }
+  .calculator__form input,
+  .calculator__form select { width: 100%; }
+}
+
+@media (min-width: 992px) {
+  .calculator__form { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ===== Анимации акцентов — требование задания 3 ===== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.course-card {
+  animation: fadeUp .6s ease both;
+}
+
+.course-card:nth-child(2) { animation-delay: .12s; }
+.course-card:nth-child(3) { animation-delay: .24s; }
+.course-card:nth-child(4) { animation-delay: .36s; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(91, 108, 255, .45); }
+  50%      { box-shadow: 0 0 0 14px rgba(91, 108, 255, 0); }
+}
+
+.btn--cta {
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+/* hover-подъём — третья осмысленная анимация, только на десктопе */
+@media (hover: hover) and (pointer: fine) {
+  .course-card {
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+
+  .course-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(31, 36, 48, .14);
+  }
+}
+
+/* ===== Уважение к prefers-reduced-motion — дословно из задания ===== */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Сетка для карточек */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Стили карточки */
+.course-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.course-card__img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #e0e0e0; /* Заглушка, если нет картинки */
+}
+
+.course-card__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.course-card__title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.course-card__price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2e7d32; /* Зеленый цвет для цены */
+    margin-bottom: 15px;
+}
+
+.course-card__desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Прижимает кнопку к низу */
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    background-color: #4a90e2;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    transition: background-color 0.2s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background-color: #357abd;
+}
+
+.btn--small {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    align-self: flex-start;
+}
+
+/* Калькулятор */
+.calculator {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.calculator h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+#calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#calc-form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#calc-form select,
+#calc-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.calc-result {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    color: #2e7d32;
+}
+
+
+@media (max-width: 600px) {
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* Базовые стили */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    line-height: 1.6;
+    padding: 40px 20px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Сетка для карточек */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 30px;
+    margin-bottom: 60px;
+}
+
+/* Стили карточки */
+.course-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.course-card__img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background-color: #e0e0e0; /* Заглушка, если нет картинки */
+}
+
+.course-card__body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.course-card__title {
+    font-size: 1.2rem;
+    margin-bottom: 10px;
+    color: #1a1a1a;
+}
+
+.course-card__price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #2e7d32; /* Зеленый цвет для цены */
+    margin-bottom: 15px;
+}
+
+.course-card__desc {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+    flex-grow: 1; /* Прижимает кнопку к низу */
+}
+
+/* Кнопки */
+.btn {
+    display: inline-block;
+    background-color: #4a90e2;
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 24px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    text-align: center;
+    transition: background-color 0.2s;
+    font-family: inherit;
+}
+
+.btn:hover {
+    background-color: #357abd;
+}
+
+.btn--small {
+    padding: 10px 18px;
+    font-size: 0.9rem;
+    align-self: flex-start;
+}
+
+/* Калькулятор */
+.calculator {
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.calculator h2 {
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+#calc-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#calc-form label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+#calc-form select,
+#calc-form input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+}
+
+.calc-result {
+    margin-top: 15px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-align: center;
+    color: #2e7d32;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 600px) {
+    .courses-grid {
+        grid-template-columns: 1fr; /* В одну колонку на телефонах */
+    }
+}

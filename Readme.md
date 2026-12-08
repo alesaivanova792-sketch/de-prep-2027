@@ -21,3 +21,4 @@
 2. Настроить локальный домен `de-prep.local` на папку `site/`.
 3. Запустить веб-сервер и СУБД MySQL.
 4. Открыть проект в браузере по адресу `http://de-prep.local`.
+https://www.figma.com/design/Viz1QY0KG3q0Oo2kZaQSbM/Untitled?node-id=4-271&t=k62toFOODwuoNEvt-0
