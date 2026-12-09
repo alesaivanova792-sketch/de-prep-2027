@@ -1,219 +1,154 @@
-
-  <link rel="stylesheet" href="css/style.css">
-  <script src="slider.js" defer></script>
-</head>
-<body>
- 
- 
-
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Курсы английского</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Языковой портал — школа иностранных языков</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-    <!-- ШАПКА С БУРГЕР-МЕНЮ -->
-    <header class="header">
-        <div class="container header__inner">
-            <a href="#" class="logo">EnglishPro</a>
-            
-            <nav class="nav" id="nav-menu">
-                <a href="#courses">Курсы</a>
-                <a href="#calc">Калькулятор</a>
-                <a href="#contacts">Контакты</a>
-            </nav>
+<div class="page-wrapper">
+  <!-- ШАПКА -->
+  <header class="header">
+    <div class="container header__row">
+      <a class="logo" href="index.html">
+        <span class="logo__text">Язык Плюс</span>
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#2563eb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="signup.html">Запись</a>
+      </nav>
+    </div>
+  </header>
 
-            <!-- Кнопка бургера (видна только на мобильных) -->
-            <button class="burger" id="burger-btn" aria-label="Открыть меню">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+  <!-- БАННЕР (рамка вокруг контента) -->
+  <div class="hero-frame">
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__illustration">
+          <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <circle cx="60" cy="150" r="30" fill="#f97316"/>
+            <circle cx="100" cy="110" r="30" fill="#10b981"/>
+            <circle cx="140" cy="150" r="30" fill="#3b82f6"/>
+            <circle cx="60" cy="100" r="20" fill="#ffedd5"/>
+            <circle cx="100" cy="50" r="20" fill="#ffedd5"/>
+            <circle cx="140" cy="100" r="20" fill="#ffedd5"/>
+          </svg>
         </div>
-    </header>
-
-    <main class="container">
-        <!-- Блок с карточками (Родительский контейнер для сетки) -->
-        <section class="courses" id="courses">
-            
-            <!-- Карточка 1 -->
-            <article class="course-card">
-                <img src="https://via.placeholder.com/400x200?text=English" alt="Английский" class="course-card__img">
-                <div class="course-card__body">
-                    <h3 class="course-card__title">Английский • Общий</h3>
-                    <p class="course-card__price">от 6 900 ₽ / мес</p>
-                    <p class="course-card__desc">Группы 6–8 человек, 2 занятия в неделю, квалифицированные педагоги.</p>
-                    <a href="#" class="btn btn--small">Записаться</a>
-                </div>
-            </article>
-
-            <!-- Карточка 2 -->
-            <article class="course-card">
-                <img src="https://via.placeholder.com/400x200?text=Intensive" alt="Интенсив" class="course-card__img">
-                <div class="course-card__body">
-                    <h3 class="course-card__title">Английский • Интенсив</h3>
-                    <p class="course-card__price">от 9 500 ₽ / мес</p>
-                    <p class="course-card__desc">Группы 4–6 человек, 3 занятия в неделю, упор на разговорную практику.</p>
-                    <a href="#" class="btn btn--small btn--cta">Записаться</a>
-                </div>
-            </article>
-
-            <!-- Карточка 3 -->
-            <article class="course-card">
-                <img src="https://via.placeholder.com/400x200?text=Kids" alt="Дети" class="course-card__img">
-                <div class="course-card__body">
-                    <h3 class="course-card__title">Английский • Дети</h3>
-                    <p class="course-card__price">от 5 500 ₽ / мес</p>
-                    <p class="course-card__desc">Группы 5–7 человек, 2 занятия в неделю, игровой формат обучения.</p>
-                    <a href="#" class="btn btn--small">Записаться</a>
-                </div>
-            </article>
-
-            <!-- Карточка 4 -->
-            <article class="course-card">
-                <img src="https://via.placeholder.com/400x200?text=IELTS" alt="IELTS" class="course-card__img">
-                <div class="course-card__body">
-                    <h3 class="course-card__title">Английский • IELTS</h3>
-                    <p class="course-card__price">от 12 000 ₽ / мес</p>
-                    <p class="course-card__desc">Подготовка к экзамену, группы до 5 человек, пробные тестирования.</p>
-                    <a href="#" class="btn btn--small">Записаться</a>
-                </div>
-            </article>
-
-        </section>
-
-        <!-- Калькулятор -->
-        <section class="calculator" id="calc">
-            <h2>Калькулятор стоимости</h2>
-            <form id="calc-form">
-                <label for="course-select">Выберите курс:</label>
-                <select id="course-select">
-                    <option value="6900">Общий английский (6 900 ₽)</option>
-                    <option value="9500">Интенсив (9 500 ₽)</option>
-                    <option value="5500">Для детей (5 500 ₽)</option>
-                    <option value="12000">IELTS (12 000 ₽)</option>
-                </select>
-
-                <label for="months">Количество месяцев:</label>
-                <input type="number" id="months" value="1" min="1" max="12">
-
-                <button type="button" class="btn" onclick="calculateTotal()">Рассчитать</button>
-                
-                <p class="calc-result">Итого: <span id="total-price">6 900</span> ₽</p>
-            </form>
-        </section>
-    </main>
-
-    <!-- ПОДВАЛ -->
-    <footer class="footer" id="contacts">
-        <div class="container">
-            <p>&copy; 2024 EnglishPro. Все права защищены.</p>
-            <p>г. Москва, ул. Пушкина, д. 10 | Тел: +7 (999) 123-45-67</p>
+        <div class="hero__content">
+          <h1>ГОВОРИТЕ С МИРОМ НА ЕГО ЯЗЫКЕ</h1>
+          <p class="hero__subtitle">Онлайн и офлайн курсы английского с носителями языка</p>
+          <a href="signup.html" class="btn btn--cta">ЗАПИСАТЬСЯ НА БЕСПЛАТНЫЙ УРОК</a>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- СКРИПТ ДЛЯ БУРГЕР-МЕНЮ -->
-    <script>
-        const burgerBtn = document.getElementById('burger-btn');
-        const navMenu = document.getElementById('nav-menu');
+    <!-- ПРЕИМУЩЕСТВА -->
+    <section class="advantages">
+      <div class="advantages__grid">
+        <div class="advantage-card">
+          <div class="advantage-card__icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          </div>
+          <p class="advantage-card__text">Быстрый прогресс: индивидуальный план и регулярная практика</p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-card__icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <p class="advantage-card__text">Поддержка <strong>24/7</strong>: чат с куратором и разбор ошибок</p>
+        </div>
+        <div class="advantage-card">
+          <div class="advantage-card__icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg>
+          </div>
+          <p class="advantage-card__text">Современные материалы: видео, подкасты и интерактивные задания</p>
+        </div>
+      </div>
+    </section>
 
-        burgerBtn.addEventListener('click', () => {
-            // Переключаем класс активного меню
-            navMenu.classList.toggle('nav--active');
-            // Опционально: анимация самого бургера
-            burgerBtn.classList.toggle('burger--active');
-        });
+    <!-- СЛАЙДЕР ОТЗЫВОВ -->
+    <section class="reviews-section" id="reviews">
+      <div class="slider" id="reviews-slider">
+        <div class="slider__viewport">
+          <div class="slider__track">
+            
+            <!-- Отзыв 1 -->
+            <div class="review-card">
+              <div class="review-inner">
+                <div class="review-card__header">
+                  <div class="review-card__avatar"></div>
+                  <div class="review-card__info">
+                    <span class="review-card__name">Анна</span>
+                    <span class="review-card__course">Разговорный английский</span>
+                  </div>
+                </div>
+                <p class="review-card__text">«Через три месяца перестала бояться созвонов с зарубежными коллегами. Преподаватель — носитель, группы по 6 человек, каждый успевает говорить.»</p>
+              </div>
+            </div>
 
-        // Логика калькулятора
-        function calculateTotal() {
-            const price = parseInt(document.getElementById('course-select').value);
-            const months = parseInt(document.getElementById('months').value);
-            const total = price * months;
-            document.getElementById('total-price').textContent = total.toLocaleString('ru-RU');
-        }
-    </script>
+            <!-- Отзыв 2 -->
+            <div class="review-card">
+              <div class="review-inner">
+                <div class="review-card__header">
+                  <div class="review-card__avatar" style="background: #22d3ee;"></div>
+                  <div class="review-card__info">
+                    <span class="review-card__name">Дмитрий С.</span>
+                    <span class="review-card__course">Немецкий · Старт</span>
+                  </div>
+                </div>
+                <p class="review-card__text">«Гибкий график — занимался вечерами после работы. Ни одного скрытого платежа за полгода, скидку за интенсив дали сразу.»</p>
+              </div>
+            </div>
+
+            <!-- Отзыв 3 -->
+            <div class="review-card">
+              <div class="review-inner">
+                <div class="review-card__header">
+                  <div class="review-card__avatar" style="background: #a855f7;"></div>
+                  <div class="review-card__info">
+                    <span class="review-card__name">Марина К.</span>
+                    <span class="review-card__course">Английский · Разговорный</span>
+                  </div>
+                </div>
+                <p class="review-card__text">«Тариф «Комфортный» спасал в сессию: переноси уроки без штрафов. Методист на «Усиленном» у подруги — тоже хвалит.»</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+      <!-- Точки пагинации -->
+      <div class="slider__dots"></div>
+    </section>
+  </div>
+
+  <!-- ПОДВАЛ -->
+  <footer class="footer" id="contacts">
+    <div class="footer__arrow">
+      <svg viewBox="0 0 100 100" width="60" height="60" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20,20 C20,60 50,80 80,80 M60,60 L80,80 L60,100"/>
+      </svg>
+    </div>
+    <div class="container footer__row">
+      <h2 class="footer__title">Как связаться?</h2>
+      <div class="footer__contacts">
+        <a href="tel:+799917502201" class="footer__link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +7 (999) 1750 2201
+        </a>
+        <a href="mailto:info@lingua.ru" class="footer__link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          «info@lingua.ru»
+        </a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="js/slider.js"></script>
 </body>
 </html>
-<!-- ================= СЛАЙДЕР ОТЗЫВОВ ================= -->
-<section class="reviews-section">
-    <div class="reviews-header">
-        <span class="badge">ЖИВОЙ ПРИМЕР</span>
-        <h2>Слайдер отзывов</h2>
-        <span class="hint">стрелки • точки • автопрокрутка 4 с • пауза при наведении</span>
-    </div>
-
-    <div class="slider-container" id="reviews-slider">
-        <!-- Кнопка Назад -->
-        <button class="slider-btn slider-btn--prev" id="btn-prev" aria-label="Предыдущий отзыв">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </button>
-
-        <!-- Окно со слайдами -->
-        <div class="slider-window">
-            <div class="slider-track" id="slider-track">
-                
-                <!-- Слайд 1 -->
-                <div class="slide">
-                    <div class="slide-top">
-                        <div class="slide-user">
-                            <div class="slide-avatar" style="background: #22d3ee;"></div>
-                            <div>
-                                <div class="slide-name">Алина В.</div>
-                                <div class="slide-course">Испанский • Интенсив</div>
-                            </div>
-                        </div>
-                        <div class="slide-stars">★★★★★</div>
-                    </div>
-                    <p class="slide-text">«Тариф «Комфортный» спасaл в сессию: переноси уроки без штрафов. Методист на «Усиленном» у подруги — тоже хвалит.»</p>
-                </div>
-
-                <!-- Слайд 2 -->
-                <div class="slide">
-                    <div class="slide-top">
-                        <div class="slide-user">
-                            <div class="slide-avatar" style="background: #a855f7;"></div>
-                            <div>
-                                <div class="slide-name">Максим К.</div>
-                                <div class="slide-course">Английский • Общий</div>
-                            </div>
-                        </div>
-                        <div class="slide-stars">★★★★★</div>
-                    </div>
-                    <p class="slide-text">«Занимаюсь уже полгода. Отличные преподаватели, очень удобная платформа. Прогресс заметен не только мне, но и коллегам на работе.»</p>
-                </div>
-
-                <!-- Слайд 3 -->
-                <div class="slide">
-                    <div class="slide-top">
-                        <div class="slide-user">
-                            <div class="slide-avatar" style="background: #f43f5e;"></div>
-                            <div>
-                                <div class="slide-name">Елена С.</div>
-                                <div class="slide-course">Немецкий • Дети</div>
-                            </div>
-                        </div>
-                        <div class="slide-stars">★★★★☆</div>
-                    </div>
-                    <p class="slide-text">«Ребенок в восторге от игрового формата! Ходит на занятия как на праздник. Очень довольны подходом и результатами.»</p>
-                </div>
-
-            </div>
-        </div>
-
-        <!-- Кнопка Вперед -->
-        <button class="slider-btn slider-btn--next" id="btn-next" aria-label="Следующий отзыв">
-            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </button>
-    </div>
-
-    <!-- Точки пагинации -->
-    <div class="slider-dots" id="slider-dots">
-        <!-- Точки генерируются через JS -->
-    </div>
-</section>
-
-        

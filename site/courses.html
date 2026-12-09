@@ -3,64 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Курсы — Языковая школа</title>
-  <link rel="stylesheet" href="css/style.css"
+  <title>Курсы — Языковой портал</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="container site-header__inner">
-      <a href="index.html" class="logo">Языковая школа</a>
-      <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav">
-        <span class="burger__line"></span>
-      </button>
-      <nav class="nav" id="main-nav">
-        <ul class="nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="courses.html" class="nav__link--active">Курсы</a></li>
-          <li><a href="signup.html">Записаться</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-        </ul>
+<div class="page-wrapper">
+  <header class="header">
+    <div class="container header__row">
+      <a class="logo" href="index.html">
+        <span class="logo__text">Язык Плюс</span>
+        <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><rect x="2" y="4" width="30" height="26" rx="2" fill="#5b6cff" stroke="#111" stroke-width="1.5"/><rect x="5" y="7" width="24" height="20" rx="1" fill="#fff" stroke="#111" stroke-width="1"/><rect x="8" y="10" width="18" height="2" fill="#5b6cff"/><rect x="8" y="14" width="14" height="2" fill="#5b6cff"/><rect x="8" y="18" width="18" height="2" fill="#5b6cff"/><rect x="8" y="22" width="10" height="2" fill="#5b6cff"/></svg>
+      </a>
+      <nav class="nav">
+        <a href="index.html">Главная</a>
+        <a href="courses.html">Курсы</a>
+        <a href="signup.html">Запись</a>
+
+
       </nav>
     </div>
   </header>
 
   <main class="container">
-    <h1>Курсы</h1>
+    <h1 class="page-title">НАШИ КУРСЫ</h1>
 
-    <section class="courses">
+    <!-- Сетка курсов -->
+    <section class="courses-grid">
       <article class="course-card">
-        <img alt="Занятие английским в группе" id="01a2555b-37be-78d3-aacb-2853e7e23741">
+        <img src="https://cdn-icons-png.flaticon.com/512/2436/2436874.png" alt="Курс" class="course-card__img">
         <div class="course-card__body">
-          <h3>Английский · Общий</h3>
-          <p class="course-card__price">от 6 900 ₽ / мес</p>
-          <p>Группы 6–8 человек, 2 занятия в неделю,
-             квалифицированные педагоги с опытом за рубежом.</p>
-          <a href="signup.html" class="btn btn--small">Записаться</a>
+          <h3>LINGUA #1260966<br>КАРТОЧКА 2</h3>
+          <p class="course-card__price">ОТ 6 900₽/МЕС</p>
+          <p>С нуля до A2: без грамматики и правил разговорного, подходит тем, кто никогда не учил язык.</p>
+          <a href="signup.html" class="btn btn--accent">Записаться</a>
         </div>
       </article>
 
       <article class="course-card">
-        <img alt="Занятие немецким в группе" id="01a2555b-3c54-7941-b92b-2192c9484d0c">
+        <img src="https://cdn-icons-png.flaticon.com/512/197/197374.png" alt="Курс" class="course-card__img">
         <div class="course-card__body">
-          <h3>Немецкий · Общий</h3>
-          <p class="course-card__price">от 6 900 ₽ / мес</p>
-          <p>Группы 6–8 человек, 2 занятия в неделю,
-             преподаватели с уровнем C1 и стажировкой в Германии.</p>
-          <a href="signup.html" class="btn btn--small">Записаться</a>
+          <h3>АНГЛИЙСКИЙ ДЛЯ НАЧИНАЮЩИХ<br>КАРТОЧКА 1</h3>
+          <p class="course-card__price">ОТ 6 900₽/МЕС</p>
+          <p>B1+: упор на лексику речи, дебаты и разбор ошибок каждую пару. Мини-группы до 6 человек.</p>
+          <a href="signup.html" class="btn btn--accent">Записаться</a>
         </div>
       </article>
 
       <article class="course-card">
-        <img alt="Занятие французским в группе" id="01a2555b-4106-719a-982d-767ea92a168e">
+        <img src="https://cdn-icons-png.flaticon.com/512/3063/3063222.png" alt="Курс" class="course-card__img">
         <div class="course-card__body">
-          <h3>Французский · Общий</h3>
-          <p class="course-card__price">от 7 200 ₽ / мес</p>
-          <p>Группы до 8 человек, 2 занятия в неделю,
-             разговорная практика с первого занятия.</p>
-          <a href="signup.html" class="btn btn--small">Записаться</a>
+          <h3>АНГЛИЙСКИЙ ДЛЯ НАЧИНАЮЩИХ<br>КАРТОЧКА 2</h3>
+          <p class="course-card__price">ОТ 6 900₽/МЕС</p>
+          <p>Игровая методика для детей 7–14 лет. Занятия в мини-группах до 6 учеников, без стресса и зубрёжки.</p>
+          <a href="signup.html" class="btn btn--accent">Записаться</a>
         </div>
       </article>
 
       <article class="course-card">
-        
+        <img src="https://cdn-icons-png.flaticon.com/512/921/921569.png" alt="Курс" class="course-card__img">
+        <div class="course-card__body">
+          <h3>LINGUA #5HIMIRABVETCHEN<br>КАРТОЧКА 1</h3>
+          <p class="course-card__price">ОТ 6 900₽/МЕС</p>
+          <p>Стратегии всех скиллов экзамена, регулярные пробники и детальный разбор баллов. Цель — от 6.5 и выше.</p>
+          <a href="signup.html" class="btn btn--accent">Записаться</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Калькулятор -->
+    <section class="calc-section" id="calc">
+      <h2>КАЛЬКУЛЯТОР СТОИМОСТИ</h2>
+      
+      <div class="calc-box">
+        <div class="calc-row">
+          <span class="calc-label">Сколько по времени</span>
+          <div class="calc-options">
+            <button class="calc-btn" data-dur="45"><span>45 минут</span> <span>⏱</span></button>
+            <button class="calc-btn active" data-dur="60"><span>60 минут</span> <span>⏱</span></button>
+            <button class="calc-btn" data-dur="90"><span>90 минут</span> <span>⏱</span></button>
+          </div>
+        </div>
+
+        <div class="calc-row">
+          <span class="calc-label">Количество занятий</span>
+          <div class="calc-options">
+            <button class="calc-btn" data-count="8"><span>8 занятий</span> <span>📅</span></button>
+            <button class="calc-btn active" data-count="12"><span>12 занятий</span> <span>📅</span></button>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <span>Примерная стоимость</span>
+          <strong id="total">16 800 ₽</strong>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contacts">
+    <div class="container footer__row">
+      <h2 class="footer__title">Как связаться?</h2>
+      <div class="footer__contacts">
+        <a href="tel:+799917502201" class="footer__link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +7 (999) 1750 2201
+        </a>
+        <a href="mailto:info@lingua.ru" class="footer__link">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          «info@lingua.ru»
+        </a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="js/main.js"></script>
+<script src="js/calc.js"></script>
+</body>
+</html>

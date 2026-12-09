@@ -1,49 +1,71 @@
-const track = document.querySelector('.slider__track');
-const slides = Array.from(track.children);
-const prevBtn = document.querySelector('.slider__btn--prev');
-const nextBtn = document.querySelector('.slider__btn--next');
-const dotsContainer = document.querySelector('.slider__dots');
+document.addEventListener('DOMContentLoaded', () => {
+  const slider = document.getElementById('reviews-slider');
+  if (!slider) return;
 
-let index = 0;
-let timerId = null;
-const intervalMs = 4000;
+  const track = slider.querySelector('.slider__track');
+  const slides = track.querySelectorAll('.review-card');
+  const dotsContainer = document.querySelector('.slider__dots');
+  
+  const slidesCount = slides.length;
+  let currentIndex = 0;
+  let autoPlayTimer = null;
 
-function updateDots() {
-  dotsContainer.innerHTML = '';
-  slides.forEach((_, i) => {
+  // Создаем точки
+  for (let i = 0; i < slidesCount; i++) {
     const dot = document.createElement('button');
     dot.classList.add('slider__dot');
-    if (i === index) dot.classList.add('active');
-    dot.setAttribute('aria-label', `Перейти к отзыву ${i + 1}`);
-    dot.addEventListener('click', () => goTo(i));
+    if (i === 0) dot.classList.add('active');
+    dot.setAttribute('aria-label', `Отзыв ${i + 1}`);
+    
+    dot.addEventListener('click', () => {
+      goToSlide(i);
+      resetTimer();
+    });
     dotsContainer.appendChild(dot);
-  });
-}
+  }
 
-function goTo(i) {
-  index = (i + slides.length) % slides.length;
-  track.style.transform = `translateX(-${index * 100}%)`;
-  updateDots();
-}
+  const dots = dotsContainer.querySelectorAll('.slider__dot');
 
-function next() { goTo(index + 1); }
-function prev() { goTo(index - 1); }
+  // Переключение
+  function goToSlide(index) {
+    if (index < 0) {
+      currentIndex = slidesCount - 1;
+    } else if (index >= slidesCount) {
+      currentIndex = 0;
+    } else {
+      currentIndex = index;
+    }
+    
+    // Плавный сдвиг
+    track.style.transform = `translateX(-${currentIndex * 100}%)`;
+    
+    // Подсветка точек
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('active', i === currentIndex);
+    });
+  }
 
-// Автопрокрутка с паузой при наведении
-function startAuto() {
-  stopAuto();
-  timerId = setInterval(next, intervalMs);
-}
-function stopAuto() {
-  clearInterval(timerId);
-  timerId = null;
-}
+  // Автопрокрутка
+  function startTimer() {
+    autoPlayTimer = setInterval(() => {
+      goToSlide(currentIndex + 1);
+    }, 4000);
+  }
 
-track.addEventListener('mouseenter', stopAuto);
-track.addEventListener('mouseleave', startAuto);
-prevBtn.addEventListener('click', prev);
-nextBtn.addEventListener('click', next);
+  function stopTimer() {
+    clearInterval(autoPlayTimer);
+  }
 
-// Инициализация
-updateDots();
-startAuto();
+  function resetTimer() {
+    stopTimer();
+    startTimer();
+  }
+
+  // Остановка при наведении
+  slider.addEventListener('mouseenter', stopTimer);
+  slider.addEventListener('mouseleave', startTimer);
+
+  // Запуск
+  goToSlide(0);
+  startTimer();
+});
