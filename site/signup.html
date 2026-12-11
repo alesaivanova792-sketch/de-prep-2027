@@ -4,319 +4,70 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Запись на бесплатный урок</title>
-    <style>
-     
-        body {
-         
-            background-color: #fdf2f8; 
-            
-            color: #4a1d34; 
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-        }
-
-        .form-container {
-           
-            background-color: #ffffff;
-            padding: 30px 40px;
-            border-radius: 12px;
-            width: 100%;
-            max-width: 500px;
-           
-            box-shadow: 0 10px 30px rgba(219, 39, 119, 0.1);
-           
-            border: 1px solid #fbcfe8;
-        }
-
-        .form-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            font-size: 14px;
-            color: #4a1d34;
-            font-weight: 600;
-        }
-
-        .field {
-            margin-bottom: 20px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        label {
-            margin-bottom: 8px;
-            font-size: 14px;
-            font-weight: 500;
-            color: #4a1d34;
-        }
-
-        label i {
-            color: #db2777; 
-            font-style: normal;
-            margin-left: 2px;
-        }
-
-        /* Поля ввода */
-        input[type="text"],
-        input[type="email"],
-        input[type="tel"],
-        select {
-            background-color: #fff; /
-            border: 1px solid #f9a8d4; 
-            color: #4a1d34; 
-            padding: 12px 15px;
-            border-radius: 8px;
-            font-size: 15px;
-            outline: none;
-            transition: border-color 0.2s, box-shadow 0.2s;
-        }
-
-        input:focus, select:focus {
-            border-color: #db2777; /* Яркая роза при фокусе */
-            box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.1); /* Легкое свечение */
-        }
-
-        input::placeholder {
-            color: #d89db8; /* Светло-розовый плейсхолдер */
-        }
-
-        /* Стили для чекбокса */
-        .checkbox-field {
-            flex-direction: row;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 25px;
-        }
-
-        .checkbox-field label {
-            margin-bottom: 0;
-            font-weight: normal;
-            font-size: 14px;
-        }
-
-        input[type="checkbox"] {
-            width: 18px;
-            height: 18px;
-            accent-color: #db2777; /* Розовая галочка */
-            cursor: pointer;
-        }
-
-        /* Кнопка */
-        .btn {
-            /* Градиент от розового к фиолетовому (как на макете, но мягче) */
-            background: linear-gradient(90deg, #f472b6, #c084fc);
-            color: white;
-            border: none;
-            padding: 15px;
-            border-radius: 8px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: opacity 0.2s, transform 0.1s;
-            width: 100%;
-            box-shadow: 0 4px 15px rgba(244, 114, 182, 0.3);
-        }
-
-        .btn:hover {
-            opacity: 0.9;
-        }
-        
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Контейнеры ошибок */
-        .field_error {
-            color: #dc2626; /* Красный цвет ошибки (оставляем для читаемости) */
-            font-size: 12px;
-            margin-top: 6px;
-            min-height: 15px; 
-            margin-bottom: 0;
-        }
-
-        /* Подвал с правилами */
-        .form-footer {
-            margin-top: 20px;
-            font-size: 12px;
-            color: #9d5c7a;
-            text-align: center;
-            border-top: 1px solid #fce7f3;
-            padding-top: 15px;
-        }
-
-        /* Стиль для невалидного поля */
-        .field.invalid input, .field.invalid select {
-            border-color: #dc2626;
-            background-color: #fef2f2; /* Легкий красноватый фон при ошибке */
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
 <div class="form-container">
     <div class="form-header">
         <span>Запись на бесплатный урок</span>
-        <span style="font-size: 12px; color: #9d5c7a; font-weight: normal;"></span>
     </div>
 
-    <form id="signup" novalidate>
+    <!-- Контейнер для общей ошибки сервера (например, "Сервер недоступен") -->
+    <div id="formError" class="form-error" style="display: none;"></div>
+    <!-- Контейнер для сообщения об успехе -->
+    <div id="formSuccess" class="form-success" style="display: none;"></div>
+
+    <form id="signup" novalidate> 
         
-        <!-- Поле ФИО -->
-        <div class="field">
-            <label for="fio">ФИО <i>*</i></label>
-            <input id="fio" name="fio" type="text" required placeholder="Иванов Иван Иванович" autocomplete="name">
-            <p class="field_error" role="alert"></p>
-        </div>
+        <!-- ФИО --> 
+        <div class="field" id="field-fio"> 
+            <label for="fio">ФИО <i>*</i></label> 
+            <input id="fio" name="fio" type="text" placeholder="Иванов Иван Иванович" autocomplete="name"> 
+            <p class="field_error" role="alert"></p> 
+        </div> 
 
-        <!-- Поле Телефон -->
-        <div class="field">
-            <label for="phone">Телефон <i>*</i></label>
-            <input id="phone" name="phone" type="tel" required placeholder="+7 (___) ___-__-__" autocomplete="tel">
-            <p class="field_error" role="alert"></p>
-        </div>
+        <!-- Телефон --> 
+        <div class="field" id="field-phone"> 
+            <label for="phone">Телефон <i>*</i></label> 
+            <input id="phone" name="phone" type="tel" placeholder="+7(999)-123-45-67" autocomplete="tel"> 
+            <p class="field_error" role="alert"></p> 
+        </div> 
 
-        <!-- Поле Email -->
-        <div class="field">
-            <label for="email">Электронная почта <i>*</i></label>
-            <input id="email" name="email" type="email" required placeholder="you@example.ru" autocomplete="email">
-            <p class="field_error" role="alert"></p>
-        </div>
+        <!-- Email --> 
+        <div class="field" id="field-email"> 
+            <label for="email">Электронная почта <i>*</i></label> 
+            <input id="email" name="email" type="email" placeholder="you@example.ru" autocomplete="email"> 
+            <p class="field_error" role="alert"></p> 
+        </div> 
 
-        <!-- Поле Select (Курс) -->
-        <div class="field">
-            <label for="course">Курс <i>*</i></label>
-            <select id="course" name="course" required>
-                <option value="" disabled selected>— выберите курс —</option>
-                <option value="frontend">Frontend-разработчик</option>
-                <option value="backend">Backend-разработчик</option>
-                <option value="fullstack">Fullstack-разработчик</option>
-                <option value="qa">QA-инженер</option>
-            </select>
-            <p class="field_error" role="alert"></p>
-        </div>
+        <!-- Курс (значения value — это id из таблицы courses) --> 
+        <div class="field" id="field-course"> 
+            <label for="course">Курс <i>*</i></label> 
+            <select id="course" name="course_id"> 
+                <option value="">— выбрать курс —</option> 
+                <option value="1">Английский. Общий</option> 
+                <option value="2">Английский. Разговорный</option> 
+                <option value="3">Немецкий. Старт</option> 
+                <option value="4">Испанский. Интенсив</option> 
+                <option value="5">Китайский. HSK 1</option> 
+            </select> 
+            <p class="field_error" role="alert"></p> 
+        </div> 
 
-        <!-- Чекбокс согласия -->
-        <div class="field checkbox-field">
-            <input id="agreement" name="agreement" type="checkbox" required>
-            <label for="agreement">Согласен на обработку персональных данных <i>*</i></label>
-            <p class="field_error" role="alert"></p>
-        </div>
+        <!-- Чекбокс согласия --> 
+        <div class="field field--checkbox" id="field-consent"> 
+            <label> 
+                <input type="checkbox" id="consent" name="consent" required> 
+                Согласен на обработку персональных данных 
+            </label> 
+            <p class="field_error" role="alert"></p> 
+        </div> 
 
-        <!-- Кнопка -->
-        <button type="submit" class="btn">Записаться</button>
+        <button type="submit" class="btn btn--cta" style="width: 100%; margin-top: 10px;">Записаться</button> 
     </form>
-
-    <div class="form-footer">
-       
-    </div>
 </div>
 
-<script>
-   
-    const RE_FIO = /^[А-Яа-яЁё\s]+$/;
-    const RE_PHONE = /^\+7\(\d{3}\)-\d{3}-\d{2}-\d{2}$/;
-    const RE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-    const form = document.getElementById('signup');
-    const fioInput = document.getElementById('fio');
-    const phoneInput = document.getElementById('phone');
-    const emailInput = document.getElementById('email');
-    const courseInput = document.getElementById('course');
-    const agreementInput = document.getElementById('agreement');
-
-    // Маска телефона
-    phoneInput.addEventListener('input', () => {
-        let digits = phoneInput.value.replace(/\D/g, '');
-        if (digits[0] === '8') digits = '7' + digits.slice(1);
-        if (digits.length > 0 && digits[0] !== '7') digits = '7' + digits;
-        digits = digits.substring(0, 11);
-
-        let formatted = '';
-        if (digits.length > 0) {
-            formatted = '+' + digits[0]; 
-            if (digits.length > 1) formatted += '(' + digits.substring(1, 4); 
-            if (digits.length > 4) formatted += ')-' + digits.substring(4, 7); 
-            if (digits.length > 7) formatted += '-' + digits.substring(7, 9); 
-            if (digits.length > 9) formatted += '-' + digits.substring(9, 11); 
-        }
-        phoneInput.value = formatted;
-    });
-
-    // Валидация
-    function setError(input, message) {
-        const field = input.closest('.field');
-        const errorP = field.querySelector('.field_error');
-        if (message) {
-            field.classList.add('invalid');
-            errorP.textContent = message;
-        } else {
-            field.classList.remove('invalid');
-            errorP.textContent = '';
-        }
-    }
-
-    function validateField(input) {
-        const val = input.value.trim();
-        if (!val && input.type !== 'checkbox') {
-            setError(input, 'Это поле обязательно для заполнения');
-            return false;
-        }
-        if (input.type === 'checkbox' && !input.checked) {
-            setError(input, 'Необходимо согласие на обработку данных');
-            return false;
-        }
-        if (input.id === 'fio' && !RE_FIO.test(val)) {
-            setError(input, 'Только кириллица и пробелы');
-            return false;
-        }
-        if (input.id === 'phone' && !RE_PHONE.test(val)) {
-            setError(input, 'Формат: +7(XXX)-XXX-XX-XX');
-            return false;
-        }
-        if (input.id === 'email' && !RE_EMAIL.test(val)) {
-            setError(input, 'Введите корректный email');
-            return false;
-        }
-        setError(input, '');
-        return true;
-    }
-
-    form.addEventListener('submit', (e) => {
-        e.preventDefault(); 
-        const isFioValid = validateField(fioInput);
-        const isPhoneValid = validateField(phoneInput);
-        const isEmailValid = validateField(emailInput);
-        const isCourseValid = validateField(courseInput);
-        const isAgreementValid = validateField(agreementInput);
-
-        if (isFioValid && isPhoneValid && isEmailValid && isCourseValid && isAgreementValid) {
-            alert('Успешная запись! Данные отправлены.');
-            form.reset(); 
-            document.querySelectorAll('.field').forEach(f => f.classList.remove('invalid'));
-            document.querySelectorAll('.field_error').forEach(e => e.textContent = '');
-            courseInput.selectedIndex = 0; 
-        } else {
-            const firstInvalid = form.querySelector('.field.invalid input, .field.invalid select');
-            if (firstInvalid) firstInvalid.focus();
-        }
-    });
-
-    [fioInput, phoneInput, emailInput, courseInput, agreementInput].forEach(input => {
-        input.addEventListener('input', () => {
-            if (input.closest('.field').classList.contains('invalid')) validateField(input);
-        });
-        if(input.type === 'checkbox' || input.tagName === 'SELECT') {
-            input.addEventListener('change', () => {
-                if (input.closest('.field').classList.contains('invalid')) validateField(input);
-            });
-        }
-    });
-</script>
-
+<script src="js/validate.js"></script>
 </body>
 </html>

@@ -19,5 +19,5 @@
 ## Инструкция по запуску
 1. Склонировать репозиторий или скопировать файлы в рабочую директорию локального сервера.
 2. Запустить веб-сервер и СУБД MySQL.
-3. Открыть проект в браузере по адресу `http://http://de-prep.localtest.me`.
+3. Открыть проект в браузере по адресу `http://de-prep.localtest.me/`.
 https://www.figma.com/design/Viz1QY0KG3q0Oo2kZaQSbM/Untitled?node-id=4-271&t=k62toFOODwuoNEvt-0

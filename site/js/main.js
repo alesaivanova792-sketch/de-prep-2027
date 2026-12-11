@@ -4,8 +4,8 @@ document.addEventListener('DOMContentLoaded', () => {
   
   if (!totalEl) return;
 
-  let currentDur = 60;   // По умолчанию 60 минут
-  let currentCount = 12; // По умолчанию 12 занятий
+  let currentDur = 60;   
+  let currentCount = 12; 
 
   function calc() {
     const total = PRICE[currentDur] * currentCount;
@@ -35,42 +35,4 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   calc(); // Запуск при загрузке
-});
-document.addEventListener('DOMContentLoaded', () => {
-  const slider = document.getElementById('reviews-slider');
-  if (!slider) return;
-
-  const track = slider.querySelector('.slider__track');
-  const slides = track.querySelectorAll('.review-card');
-  const slidesCount = slides.length;
-  
-  let currentIndex = 0;
-  let autoPlayTimer = null;
-
-  function goToSlide(index) {
-    if (index < 0) {
-      currentIndex = slidesCount - 1;
-    } else if (index >= slidesCount) {
-      currentIndex = 0;
-    } else {
-      currentIndex = index;
-    }
-    track.style.transform = `translateX(-${currentIndex * 100}%)`;
-  }
-
-  // Автопрокрутка
-  function startTimer() {
-    autoPlayTimer = setInterval(() => {
-      goToSlide(currentIndex + 1);
-    }, 4000);
-  }
-
-  function stopTimer() {
-    clearInterval(autoPlayTimer);
-  }
-
-  slider.addEventListener('mouseenter', stopTimer);
-  slider.addEventListener('mouseleave', startTimer);
-
-  startTimer();
 });
